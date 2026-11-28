@@ -30,6 +30,10 @@ function card(row) {
 function render() {
   const state = Object.fromEntries(Object.entries(controls).map(([k,v]) => [k,v.value.trim()]));
   const active = Object.values(state).some(Boolean);
+  $('all-federal').hidden = !state.q;
+  if (state.q) {
+    $('federal-link').href = 'https://search.open.canada.ca/grants/?' + new URLSearchParams({search_text:state.q});
+  }
   if (active && !records) {
     $('status').textContent = 'Loading the published disclosures…';
     if (!pending) pending = load('records.json').then(rows => {

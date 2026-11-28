@@ -34,6 +34,9 @@ def main():
                 assert page.locator("#query").bounding_box()["y"] < 844
                 page.locator("#query").fill(sample["number"])
                 page.get_by_role("heading",name=sample["recipient"],exact=True).first.wait_for()
+                full_register = page.locator("#federal-link").get_attribute("href")
+                from urllib.parse import parse_qs, urlsplit
+                assert parse_qs(urlsplit(full_register).query)["search_text"] == [sample["number"]]
                 assert "Amendment 1" in page.locator("#results").inner_text()
                 assert page.locator("#results a").first.get_attribute("href").startswith("https://search.open.canada.ca/grants/record/")
                 page.get_by_role("button",name="Clear search").click()
