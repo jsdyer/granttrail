@@ -1,16 +1,43 @@
 {
-  "id": "coolcode-tool-template",
-  "title": "CoolCode Tool Starter",
-  "description": "A browser-only example that trims lines and removes exact duplicates.",
-  "category": "security",
-  "tags": ["text", "lines", "duplicates"],
-  "icon": "scan-search",
-  "url": "/coolcode-tool-template/",
-  "source": "https://github.com/jsdyer/coolcode-tool-template",
+  "id": "granttrail",
+  "title": "Grant Trail",
+  "description": "Look up who received federal grants and contributions in selected Canadian programs. Search a recipient, city, riding or agreement number.",
+  "category": "disclosures",
+  "tags": [
+    "federal grants",
+    "contributions",
+    "recipients",
+    "sport funding",
+    "economic development",
+    "Canada"
+  ],
+  "icon": "history",
+  "url": "/granttrail/",
+  "source": "https://github.com/jsdyer/granttrail",
   "hosting": "project",
   "access": "browser",
   "data_info": {
-    "mode": "local",
-    "detail": "The browser reads the text you paste and compares its lines."
+    "mode": "snapshot",
+    "detail": "Selected federal grant and contribution disclosures from the Government of Canada, including recipient locations and reported amendments.",
+    "cadence": "Weekly",
+    "probes": [
+      {
+        "label": "Federal disclosures checked",
+        "url": "https://coolcode.ca/granttrail/data/manifest.json",
+        "path": [
+          "checked_at"
+        ],
+        "count_at": {
+          "path": [
+            "source_rows"
+          ],
+          "unit": "disclosure records"
+        }
+      }
+    ]
+  },
+  "result_directory": {
+    "path": "collections/",
+    "title": "Federal grant disclosures by collection and recipient province"
   }
 }

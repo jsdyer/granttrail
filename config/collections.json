@@ -1,0 +1,37 @@
+[
+  {
+    "id": "sport-support",
+    "title": "Sport Support Program",
+    "filters": {
+      "owner_org": "pch"
+    },
+    "scope": "Canadian Heritage disclosures matched by the federal DataStore program-name search for “Sport Support Program”, including named streams. Other federal sport funding can appear elsewhere.",
+    "query": {
+      "prog_name_en": "Sport Support Program"
+    }
+  },
+  {
+    "id": "accessibility-standards",
+    "title": "Accessibility Standards Canada",
+    "filters": {
+      "owner_org": "casdo-ocena"
+    },
+    "scope": "All grant and contribution disclosures returned for Accessibility Standards Canada."
+  },
+  {
+    "id": "northern-development",
+    "title": "Canadian Northern Economic Development Agency",
+    "filters": {
+      "owner_org": "cannor"
+    },
+    "scope": "All disclosures returned for the Canadian Northern Economic Development Agency (CanNor)."
+  },
+  {
+    "id": "pacific-development",
+    "title": "Pacific Economic Development Canada",
+    "filters": {
+      "owner_org": "pacifican"
+    },
+    "scope": "All disclosures returned for Pacific Economic Development Canada (PacifiCan)."
+  }
+]

@@ -1,74 +1,60 @@
-"""Exercise the built starter at a project subpath in Chromium."""
+import json
+import os
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
-import shutil
 import tempfile
-import sys
-import threading
+from threading import Thread
+from xml.etree import ElementTree as ET
 from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "scripts"))
-from build import build
-
 
 class QuietHandler(SimpleHTTPRequestHandler):
-    def log_message(self, *args):
+    def log_message(self, *_):
         pass
 
-
 def main():
-    screenshots = ROOT / "browser-checks"
-    screenshots.mkdir(exist_ok=True)
-    with tempfile.TemporaryDirectory() as temporary:
-        shutil.copytree(ROOT / "dist", Path(temporary) / "example-tool")
-        example = Path(temporary) / "preset-fixture"
-        example.mkdir()
-        shutil.copytree(ROOT / "web", example / "web")
-        shutil.copytree(ROOT / "examples/common-pages", example / "common-pages")
-        for name in ("tool.json", "README.md"):
-            shutil.copyfile(ROOT / name, example / name)
-        build(example)
-        server = ThreadingHTTPServer(("127.0.0.1", 0), partial(QuietHandler, directory=temporary))
-        threading.Thread(target=server.serve_forever, daemon=True).start()
+    dist = ROOT / "dist"
+    records = json.loads((dist / "data/records.json").read_text())
+    sample = next(r for r in records if r.get("number") and r.get("version") == "1")
+    with tempfile.TemporaryDirectory() as temp:
+        Path(temp, "granttrail").symlink_to(dist, target_is_directory=True)
+        server = ThreadingHTTPServer(("127.0.0.1",0),partial(QuietHandler,directory=temp))
+        Thread(target=server.serve_forever, daemon=True).start()
         try:
-            with sync_playwright() as p:
-                browser = p.chromium.launch()
-                page = browser.new_page(viewport={"width": 1280, "height": 1000})
+            with sync_playwright() as pw:
+                exe = os.environ.get("CHROMIUM_PATH")
+                browser = pw.chromium.launch(**({"executable_path":exe} if exe else {}))
+                page = browser.new_page(viewport={"width":390,"height":844})
                 errors = []
-                page.on("pageerror", lambda error: errors.append(str(error)))
-                page.goto(f"http://127.0.0.1:{server.server_port}/example-tool/")
-                assert page.locator("#input").input_value() == "Halifax\nLangley\nHalifax\nVancouver"
-                assert page.locator("#output").input_value() == "Halifax\nLangley\nVancouver"
-                assert "1 duplicate removed" in page.locator("#status").inner_text()
-                page.locator("#input").fill('<img src=x onerror="alert(1)">\n<img src=x onerror="alert(1)">')
-                assert page.locator("#output").input_value() == '<img src=x onerror="alert(1)">'
-                assert page.locator("img").count() == 0
-                page.locator("#clear").click()
-                assert page.locator("#output").input_value() == ""
-                assert "Paste one item per line" in page.locator("#status").inner_text()
-                page.locator("#sample").click()
-                assert page.locator("#output").input_value() == "Halifax\nLangley\nVancouver"
-                page.screenshot(path=str(screenshots / "desktop.png"), full_page=True)
-                page.set_viewport_size({"width": 390, "height": 844})
-                page.goto(f"http://127.0.0.1:{server.server_port}/example-tool/")
-                assert page.locator("#input").bounding_box()["y"] < 844
-                assert page.locator("#output").input_value() == "Halifax\nLangley\nVancouver"
-                assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
-                page.screenshot(path=str(screenshots / "mobile.png"), full_page=True)
-                page.goto(f"http://127.0.0.1:{server.server_port}/preset-fixture/dist/remove-duplicate-cities/")
-                assert page.locator("#output").input_value() == "Vancouver\nHalifax\nCharlottetown"
-                page.locator("#input").fill("Surrey\nSurrey\nOttawa")
-                assert page.locator("#output").input_value() == "Surrey\nOttawa"
-                page.get_by_role("button", name="Restore example").click()
-                assert page.locator("#output").input_value() == "Vancouver\nHalifax\nCharlottetown"
+                page.on("pageerror",lambda err: errors.append(str(err)))
+                page.goto(f"http://127.0.0.1:{server.server_port}/granttrail/")
+                assert page.locator("article").count() == 0
+                assert page.locator("#query").bounding_box()["y"] < 844
+                page.locator("#query").fill(sample["number"])
+                page.get_by_role("heading",name=sample["recipient"],exact=True).first.wait_for()
+                assert "Amendment 1" in page.locator("#results").inner_text()
+                assert page.locator("#results a").first.get_attribute("href").startswith("https://search.open.canada.ca/grants/record/")
+                page.get_by_role("button",name="Clear search").click()
+                page.get_by_role("link",name="Whitehorse",exact=True).click()
+                page.locator("article").first.wait_for()
+                assert "Whitehorse" in page.locator("#results").inner_text()
+                assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+                (ROOT / "browser-checks").mkdir(exist_ok=True)
+                page.screenshot(path=ROOT / "browser-checks/mobile.png")
+                page.get_by_role("link",name="Browse collections",exact=True).click()
+                page.get_by_role("link",name="Canadian Northern Economic Development Agency",exact=False).click()
+                page.get_by_role("link",name="Yukon (",exact=False).click()
+                assert "Yukon" in page.locator("h1").inner_text()
+                page.get_by_role("link",name="Search these disclosures",exact=False).click()
+                page.locator("article").first.wait_for()
+                assert page.locator("#province").input_value() == "YT"
+                assert page.locator("#collection").input_value() == "northern-development"
                 assert not errors, errors
                 browser.close()
-            print("Browser checks passed: project subpath, sample, clear, safe text and mobile layout")
         finally:
             server.shutdown()
-
 
 if __name__ == "__main__":
     main()

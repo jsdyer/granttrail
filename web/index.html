@@ -1,40 +1,24 @@
 <!doctype html>
-<html lang="en-CA">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="{{DESCRIPTION}}">
-  <title>{{TITLE}} · CoolCode</title>
-  <link rel="stylesheet" href="./style.css">
-  <script type="module" src="./app.mjs"></script>
-  {{VISIT_COUNTER}}
-</head>
-<body data-tool-id="{{TOOL_ID}}">
-  <a class="skip" href="#main">Skip to content</a>
-  <header><a href="https://coolcode.ca/">← CoolCode.ca</a><a href="{{SOURCE_URL}}">Source &amp; instructions ↗</a></header>
-  <main id="main">
-    <h1>{{TITLE}}</h1>
-    <p class="intro">{{DESCRIPTION}}</p>
-    {{COMMITMENTS}}
-    <section aria-labelledby="example-title">
-      <h2 id="example-title">Remove duplicate lines</h2>
-      <p>Edit the city names or paste your own list, one item per line. The first copy of each line keeps its place.</p>
-      <p id="status" role="status" aria-live="polite">3 unique lines. 1 duplicate removed.</p>
-      <div class="panels">
-        <div><label for="input">Original lines</label><textarea id="input" rows="5" maxlength="100000" spellcheck="false" placeholder="Paste one item per line">Halifax
-Langley
-Halifax
-Vancouver</textarea></div>
-        <div><label for="output">Cleaned lines</label><textarea id="output" rows="5" readonly spellcheck="false">Halifax
-Langley
-Vancouver</textarea></div>
-      </div>
-      <div class="actions"><button id="sample" type="button">Restore example</button><button id="clear" type="button">Clear</button><button id="copy" type="button" hidden>Copy result</button></div>
-      <noscript><p>This tool needs JavaScript to process your text. The source is available above.</p></noscript>
-    </section>
-    <!-- common-use-links -->
-    <aside aria-label="Privacy"><strong>Stays on your device.</strong> The browser processes your text in this tab. Reloading clears it.</aside>
-  </main>
-  <footer>Part of <a href="https://coolcode.ca/">the CoolCode collection</a>. {{ISSUE_LINK}}</footer>
-</body>
-</html>
+<html lang="en-CA"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="{{DESCRIPTION}}">
+<title>Search Canadian federal grants and contribution agreements · CoolCode</title>
+<link rel="stylesheet" href="./style.css"><script type="module" src="./app.mjs"></script>{{VISIT_COUNTER}}
+</head><body data-tool-id="{{TOOL_ID}}"><a class="skip" href="#main">Skip to content</a>
+<header><a href="https://coolcode.ca/">← CoolCode.ca</a><a href="./collections/">Browse collections</a></header>
+<main id="main"><h1>{{TITLE}}</h1><p class="intro">{{DESCRIPTION}}</p>{{COMMITMENTS}}
+<section class="search-panel" aria-labelledby="search-title"><h2 id="search-title">Who received funding?</h2>
+<label for="query">Recipient, city, riding, program or agreement</label>
+<input id="query" type="search" placeholder="Try Whitehorse or Judo Canada" autocomplete="off">
+<div class="selectors"><label>Funding collection<select id="collection"><option value="">All collections</option><!-- collection-options --></select></label>
+<label>Recipient province or territory<select id="province"><option value="">All locations</option><!-- province-options --></select></label></div>
+<div class="examples"><span>Try a search</span> <a href="#q=Whitehorse">Whitehorse</a> <a href="#q=Judo%20Canada">Judo Canada</a>
+<button type="button" id="clear" hidden>Clear search</button></div></section>
+<p id="status" role="status" aria-live="polite">Enter a place or recipient, or select a funding collection.</p>
+<div id="results"></div><button id="more" type="button" hidden>Show more records</button>
+<!-- collections-summary -->
+<!-- common-use-links -->
+<section class="explain"><h2>What the records tell you</h2><p>A location is the recipient’s reported address. The work can take place elsewhere. An agreement value is the amount authorized in Canadian dollars. A later amendment reports the full revised value. Adding successive versions would count some funding twice.</p>
+<p>Searches run on this device. Browse the <a href="https://search.open.canada.ca/grants/">full federal grants register</a> for agencies outside these collections. Compare <a href="https://coolcode.ca/contractpatterns/">federal procurement contracts</a> when the government purchased a service.</p></section></main>
+<footer><a href="{{SOURCE_URL}}">Source code</a> · <a href="https://open.canada.ca/en/open-government-licence-canada">Open Government Licence – Canada</a> · {{ISSUE_LINK}}</footer>
+</body></html>
