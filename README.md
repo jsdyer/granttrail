@@ -6,6 +6,8 @@
 Search federal grant and contribution disclosures for a recipient, community, riding or agreement number. The four initial collections cover Canadian Heritage’s Sport Support Program and named streams, Accessibility Standards Canada, CanNor and PacifiCan. Open the federal record to check the reporting department’s wording. Recipient addresses locate the organization and can differ from where its work happens. An amendment gives a revised agreement value in Canadian dollars. Adding it to the original would double count funding.
 <!-- /coolcode:guide -->
 
+For business owners looking for support, [Program Shelf](https://coolcode.ca/programshelf/) lists programs and services recorded by ISED and directs visitors to the provider for current intake.
+
 ## Coverage and source
 
 Uses the [Government of Canada grants and contributions dataset](https://open.canada.ca/data/en/dataset/432527ab-7aac-45b5-81d6-7597107a7013), under the [Open Government Licence – Canada](https://open.canada.ca/en/open-government-licence-canada). The DataStore provides the records from resource 1d15a62f-5656-49ad-8c88-f40ce689d831. Three departmental collections include all returned records for that reporting agency. For Canadian Heritage the collector searches the English program field for “Sport Support Program”. Agreement titles use French when the English title is absent. Search also includes operating names when available.
