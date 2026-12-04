@@ -40,6 +40,15 @@ def main():
                 assert "Amendment 1" in page.locator("#results").inner_text()
                 assert page.locator("#results a").first.get_attribute("href").startswith("https://search.open.canada.ca/grants/record/")
                 page.get_by_role("button",name="Clear search").click()
+                for width in (390, 1280):
+                    page.set_viewport_size({"width":width,"height":844})
+                    for link in page.locator(".examples a").all():
+                        link.click()
+                        page.locator("article").first.wait_for()
+                        assert page.locator("#query").input_value().lower() == link.inner_text().lower()
+                        assert page.locator("#province").input_value() == ""
+                        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+                page.set_viewport_size({"width":390,"height":844})
                 page.get_by_role("link",name="Whitehorse",exact=True).click()
                 page.locator("article").first.wait_for()
                 assert "Whitehorse" in page.locator("#results").inner_text()

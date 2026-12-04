@@ -3,7 +3,7 @@
 [Search federal disclosures on CoolCode.ca](https://coolcode.ca/granttrail/) or [browse the collection pages](https://coolcode.ca/granttrail/collections/).
 
 <!-- coolcode:guide -->
-Search federal grant and contribution disclosures for a recipient, community, riding or agreement number. The four initial collections cover Canadian Heritage’s Sport Support Program and named streams, Accessibility Standards Canada, CanNor and PacifiCan. Open the federal record to check the reporting department’s wording. Recipient addresses locate the organization and can differ from where its work happens. An amendment gives a revised agreement value in Canadian dollars. Adding it to the original would double count funding.
+Search federal grant and contribution disclosures for a recipient, community, riding or agreement number. Try Halifax for local matches, Judo Canada for a recipient or solar for a topic. Each example starts a fresh search. Narrow the results by collection or province. The four initial collections cover Canadian Heritage’s Sport Support Program and named streams, Accessibility Standards Canada, CanNor and PacifiCan. Open the federal record to check the reporting department’s wording. Recipient addresses locate the organization and can differ from where its work happens. An amendment gives a revised agreement value in Canadian dollars. Adding it to the original would double count funding.
 <!-- /coolcode:guide -->
 
 For business owners looking for support, [Program Shelf](https://coolcode.ca/programshelf/) lists programs and services recorded by ISED and directs visitors to the provider for current intake.

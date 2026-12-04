@@ -9,3 +9,8 @@ input,select{width:100%;font-size:1rem;min-width:0}input{margin:.2rem 0 .8rem}.s
 .examples{display:flex;align-items:center;gap:.8rem;flex-wrap:wrap;margin-top:.8rem;font-size:.9rem}button{cursor:pointer}article,.listing{padding:1rem 0;border-bottom:1px solid #ccd1c7;overflow-wrap:anywhere}article p,.listing p{margin:.3rem 0}
 .meta,small,.dates{color:#466057}.dirs{padding-left:1.25rem}.dirs li{margin:.35rem 0}.skip{position:absolute;left:-9999px}.skip:focus{left:1rem;top:1rem;background:white}.explain p:last-child{margin:0}footer{border-top:1px solid #c7cebf;font-size:.9rem}.row-title{font-size:1rem;font-weight:600;line-height:1.4}.amount{font-variant-numeric:tabular-nums;font-weight:650}ul{overflow-wrap:anywhere}
 @media(max-width:38rem){.selectors{grid-template-columns:1fr;gap:.55rem}main{padding-top:1.3rem}header{gap:.8rem}}
+
+.examples{gap:.4rem;margin:0 0 1rem}
+.examples a{padding:.4rem .7rem;border:1px solid #82968d;border-radius:2rem;background:white;text-decoration:none}
+.examples a:hover,.examples a:focus-visible{background:#143f34;color:white;text-decoration:underline}
+#status{scroll-margin-top:4rem}

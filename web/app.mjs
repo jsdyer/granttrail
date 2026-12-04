@@ -34,22 +34,23 @@ function render() {
   if (state.q) {
     $('federal-link').href = 'https://search.open.canada.ca/grants/?' + new URLSearchParams({search_text:state.q});
   }
+  $('clear').hidden = !active;
   if (active && !records) {
     $('status').textContent = 'Loading the published disclosures…';
     if (!pending) pending = load('records.json').then(rows => {
       records = rows.map(searchable).sort(recentFirst);
       render();
     }).catch(() => {
+      if (!Object.values(controls).some(node => node.value.trim())) return;
       $('status').textContent = 'The search records could not load. Search again to retry, or open a collection below.';
     }).finally(() => { pending = null; });
     return;
   }
   const rows = active ? records.filter(row => matches(row,state)) : [];
   $('results').replaceChildren(...rows.slice(0,shown).map(card));
-  $('clear').hidden = !active;
   $('more').hidden = rows.length <= shown;
   $('status').textContent = !active ? 'Enter a place or recipient, or select a funding collection.'
-    : rows.length ? rows.length.toLocaleString('en-CA') + ' matching disclosure records. Showing ' + Math.min(rows.length,shown) + ', newest amendment or start first.'
+    : rows.length ? rows.length.toLocaleString('en-CA') + ' matching disclosure records. Showing ' + Math.min(rows.length,shown) + ', newest amendment or start first. Each amendment repeats the full revised value. Avoid adding versions together.'
     : 'No matching disclosures in these collections. Try a shorter name, another location or the full federal register below.';
 }
 function fromHash() {
@@ -65,6 +66,14 @@ for (const node of Object.values(controls)) node.addEventListener('input', () =>
 });
 $('more').addEventListener('click',() => {shown += 25; render();});
 $('clear').addEventListener('click',() => {history.replaceState(null,'',location.pathname);fromHash();controls.q.focus();});
+for (const example of document.querySelectorAll('.examples a')) example.addEventListener('click', event => {
+  if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+  event.preventDefault();
+  if (location.hash !== example.hash) history.pushState(null,'',example.hash);
+  fromHash();
+  $('status').focus();
+  $('status').scrollIntoView({block:'start'});
+});
 window.addEventListener('hashchange',fromHash);
 async function load(file) {
   const response = await fetch('./data/' + file);
