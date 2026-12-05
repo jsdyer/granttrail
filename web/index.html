@@ -3,25 +3,33 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="{{DESCRIPTION}}">
 <title>Search Canadian federal grants and contribution agreements · CoolCode</title>
+<meta name="theme-color" content="#ad251b"><link rel="icon" type="image/svg+xml" href="./trail.svg">
 <link rel="stylesheet" href="./style.css"><script type="module" src="./app.mjs"></script>{{VISIT_COUNTER}}
 </head><body data-tool-id="{{TOOL_ID}}"><a class="skip" href="#main">Skip to content</a>
 <header><a href="https://coolcode.ca/">← CoolCode.ca</a><a href="./collections/">Browse collections</a></header>
-<main id="main"><h1>{{TITLE}}</h1><p class="intro">{{DESCRIPTION}}</p>{{COMMITMENTS}}
+<main id="main">
+<div class="mast"><div class="name"><span>Canadian public records</span><h1>{{TITLE}}</h1></div>
+<div><p class="intro">{{DESCRIPTION}}</p>{{COMMITMENTS}}</div></div>
+<div class="desk">
 <section class="search-panel" aria-labelledby="search-title"><h2 id="search-title">Who received funding?</h2>
 <label for="query">Recipient, city, riding, program or agreement</label>
 <input id="query" type="search" placeholder="Try Whitehorse or Judo Canada" autocomplete="off">
+<div class="selectors"><label>Funding collection<select id="collection"><option value="">All collections</option><!-- collection-options --></select></label>
+<label>Recipient province or territory<select id="province"><option value="">All locations</option><!-- province-options --></select></label></div>
+<div class="actions"><button type="button" id="jump">View matches ↓</button>
+<button type="button" id="clear" hidden>Clear search</button></div>
 <div class="examples"><span>Try a search</span>
 <a href="#q=Halifax">Halifax</a> <a href="#q=Vancouver">Vancouver</a> <a href="#q=Whitehorse">Whitehorse</a>
 <a href="#q=Judo+Canada">Judo Canada</a> <a href="#q=wheelchair">Wheelchair</a>
 <a href="#q=Inuit">Inuit</a> <a href="#q=tourism">Tourism</a> <a href="#q=solar">Solar</a></div>
-<div class="selectors"><label>Funding collection<select id="collection"><option value="">All collections</option><!-- collection-options --></select></label>
-<label>Recipient province or territory<select id="province"><option value="">All locations</option><!-- province-options --></select></label></div>
-<button type="button" id="clear" hidden>Clear search</button>
 <p>Looking for support for your own business? <a href="https://coolcode.ca/programshelf/">Find a program in Program Shelf</a> and check the provider’s current intake.</p></section>
+<div class="output">
+<noscript>Enable JavaScript to search or open the published collections below.</noscript>
 <p id="status" tabindex="-1" role="status" aria-live="polite">Enter a place or recipient, or select a funding collection.</p>
 <p id="all-federal" hidden><a id="federal-link">Search all departments on the federal register</a> <small>Opens the official site with your search text.</small></p>
 <div id="results"></div><button id="more" type="button" hidden>Show more records</button>
 <!-- collections-summary -->
+</div></div>
 <!-- common-use-links -->
 <section class="explain"><h2>What the records tell you</h2><p>A location is the recipient’s reported address. The work can take place elsewhere. An agreement value is the amount authorized in Canadian dollars. A later amendment reports the full revised value. Adding successive versions would count some funding twice.</p>
 <p>Searches run on this device. Browse the <a href="https://search.open.canada.ca/grants/">full federal grants register</a> for agencies outside these collections. Compare <a href="https://coolcode.ca/contractpatterns/">federal procurement contracts</a> when the government purchased a service.</p></section></main>

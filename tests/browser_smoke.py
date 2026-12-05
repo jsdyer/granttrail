@@ -17,6 +17,10 @@ class QuietHandler(SimpleHTTPRequestHandler):
 def main():
     dist = ROOT / "dist"
     records = json.loads((dist / "data/records.json").read_text())
+    for path in dist.rglob("index.html"):
+        relative = "../" * len(path.parent.relative_to(dist).parts) or "./"
+        assert f'rel="icon" type="image/svg+xml" href="{relative}trail.svg"' in path.read_text(), path
+    assert (dist / "trail.svg").is_file()
     sample = next(r for r in records if r.get("number") and r.get("version") == "1")
     with tempfile.TemporaryDirectory() as temp:
         Path(temp, "granttrail").symlink_to(dist, target_is_directory=True)
@@ -31,9 +35,24 @@ def main():
                 page.on("pageerror",lambda err: errors.append(str(err)))
                 page.goto(f"http://127.0.0.1:{server.server_port}/granttrail/")
                 assert page.locator("article").count() == 0
+                page.set_viewport_size({"width":320,"height":800})
+                bars = page.locator(".open-count")
+                assert bars.count() == len(json.loads((dist / "data/manifest.json").read_text())["collections"])
+                assert len(set(page.locator(".bar").evaluate_all("nodes=>nodes.map(n=>n.clientWidth)"))) == 1
+                bars.first.click()
+                page.locator("article").first.wait_for()
+                assert page.locator("#collection").input_value()
+                page.locator("#more").click()
+                assert page.locator("article").count() == 50
+                assert page.evaluate("document.activeElement === document.querySelectorAll('#results h3')[25]")
+                assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+                page.locator("#clear").click()
+                assert page.locator("#overview").is_visible()
                 assert page.locator("#query").bounding_box()["y"] < 844
                 page.locator("#query").fill(sample["number"])
                 page.get_by_role("heading",name=sample["recipient"],exact=True).first.wait_for()
+                page.locator("#query").press("Enter")
+                assert page.evaluate("document.activeElement.id") == "status"
                 full_register = page.locator("#federal-link").get_attribute("href")
                 from urllib.parse import parse_qs, urlsplit
                 assert parse_qs(urlsplit(full_register).query)["search_text"] == [sample["number"]]

@@ -25,13 +25,13 @@ def example_records(rows):
                 "Amendment " + row["version"] if row.get("version") else "Version unspecified")
         title = row.get("title") or row.get("program") or "Disclosed agreement"
         value = "Value unavailable" if not row.get("value") else f'${Decimal(row["value"]):,.2f} CAD agreement value'
-        details = [kind, value, row.get("city"), row.get("province")]
+        details = [row.get("city"), row.get("province")]
         if row.get("amended"):
             details.append("Amended " + row["amended"])
         elif row.get("start"):
             details.append("Starts " + row["start"])
         report = "https://search.open.canada.ca/grants/record/" + quote(",".join((row["owner"],row["ref"],"current")), safe="")
-        cards.append(f'<article><h3>{escape(row["recipient"])}</h3><p>{escape(title)}</p>'
+        cards.append(f'<article><div class="terms"><span>{escape(kind)}</span><strong>{escape(value)}</strong></div><h3>{escape(row["recipient"])}</h3><p>{escape(title)}</p>'
                      f'<p>{escape(" · ".join(d for d in details if d))}</p>{link(report, "Federal record · " + row["ref"])}</article>')
     return ''.join(cards)
 
@@ -61,7 +61,7 @@ def render_collections(stage, tool, page):
         (location / "index.html").write_text(f'''<!doctype html>
 <html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{escape(title)} · Grant Trail · CoolCode</title><meta name="description" content="{escape(description)}">{canonical}
-<link rel="stylesheet" href="{back}style.css">{track}</head><body data-tool-id="{escape(tool["id"])}">
+<meta name="theme-color" content="#ad251b"><link rel="icon" type="image/svg+xml" href="{back}trail.svg"><link rel="stylesheet" href="{back}style.css">{track}</head><body class="directory" data-tool-id="{escape(tool["id"])}">
 <a class="skip" href="#main">Skip to content</a><header>{link(back,"← Search Grant Trail")}{link(back+"collections/","All collections")}</header>
 <main id="main"><h1>{escape(title)}</h1><p class="intro">{escape(description)}</p>{content}{dates}</main>
 <footer>{link("https://coolcode.ca/","CoolCode.ca")} · {link(LICENCE,"Open Government Licence – Canada")}</footer></body></html>''')
@@ -111,5 +111,20 @@ def render_collections(stage, tool, page):
     region_codes = {r["province"] for r in rows if r.get("country") == "CA" and r.get("province") in PROVINCES}
     page = page.replace("<!-- collection-options -->", options([(g["id"], g["title"]) for g in groups]))
     page = page.replace("<!-- province-options -->", options(sorted(((ab,PROVINCES[ab]) for ab in region_codes),key=lambda item:item[1])))
-    links = list_links([("./collections/"+href,name) for href,name in collection_links])
-    return page.replace("<!-- collections-summary -->",'<section><h2>Explore the published collections</h2>'+dates+links+'</section>')
+    # All bars share the same denominator. Each row links to its collection and search.
+    largest = max(g["records"] for g in groups)
+    entries = []
+    for group in sorted(groups, key=lambda g: -g["records"]):
+        label = group["title"]
+        count = group["records"]
+        detail = link("./collections/" + group["id"] + "/", label)
+        query = "#" + urlencode({"collection":group["id"]})
+        unit = "record" if count == 1 else "records"
+        entries.append(f'<li><strong>{detail}</strong><a class="open-count" href="{query}" '
+                       f'aria-label="Search {count:,} {unit} in {escape(label, quote=True)}">'
+                       f'<span class="bar" aria-hidden="true"><i style="width:{100*count/largest:.4f}%"></i></span>'
+                       f'<span>Search {count:,} {unit}</span></a></li>')
+    overview = ('<section id="overview"><h2>Disclosures by collection</h2>'
+                '<p>Choose a bar to search that collection. Counts include original disclosures and amendments.</p>'
+                '<ul class="counts">' + ''.join(entries) + '</ul>' + dates + '</section>')
+    return page.replace("<!-- collections-summary -->", overview)
