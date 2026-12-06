@@ -45,6 +45,8 @@ def render_collections(stage, tool, page):
     modified = manifest["source_modified"][:10]
     scope = (f'{len(rows):,} disclosure records across {len(groups)} collections. Federal source file modified '
              f'{modified}. CoolCode checked it on {checked}.')
+    scope += (" Verified against the complete federal CSV." if manifest.get("method") == "official-csv"
+              else " Retrieved through the federal DataStore.")
     source = link(manifest["source"], "Government of Canada dataset and data dictionary")
     dates = f'<p class="dates">{escape(scope)} {source}.</p>'
     on_coolcode = tool["source"].rstrip("/") == "https://github.com/jsdyer/" + tool["id"] and tool["id"] != "coolcode-tool-template"

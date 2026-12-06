@@ -10,7 +10,7 @@ For business owners looking for support, [Program Shelf](https://coolcode.ca/pro
 
 ## Coverage and source
 
-Uses the [Government of Canada grants and contributions dataset](https://open.canada.ca/data/en/dataset/432527ab-7aac-45b5-81d6-7597107a7013), under the [Open Government Licence – Canada](https://open.canada.ca/en/open-government-licence-canada). The DataStore provides the records from resource 1d15a62f-5656-49ad-8c88-f40ce689d831. Three departmental collections include all returned records for that reporting agency. For Canadian Heritage the collector searches the English program field for “Sport Support Program”. Agreement titles use French when the English title is absent. Search also includes operating names when available.
+Uses the [Government of Canada grants and contributions dataset](https://open.canada.ca/data/en/dataset/432527ab-7aac-45b5-81d6-7597107a7013), under the [Open Government Licence – Canada](https://open.canada.ca/en/open-government-licence-canada). The DataStore provides the records from resource 1d15a62f-5656-49ad-8c88-f40ce689d831. Three departmental collections include all returned records for that reporting agency. When the DataStore returns zero rows, the collector verifies the complete federal CSV from that same resource and rebuilds every collection from it. The published manifest and collection pages identify which source was used. For Canadian Heritage the collector searches the English program field for “Sport Support Program”. Agreement titles use French when the English title is absent. Search also includes operating names when available.
 
 Counts refer to disclosed rows, including amendments. The departments identify original records with amendment number 0. Reported values are full agreement amounts, so the site gives no spending totals. Official links open the federal register’s current view for that reference. Earlier agreement values can be checked against the bulk dataset. Some records lack a riding, city or a descriptive title. Different government funding programs may share recipients. Other departments remain searchable in the [full federal register](https://search.open.canada.ca/grants/).
 
@@ -30,6 +30,14 @@ python3 -m playwright install chromium
 python3 tests/browser_smoke.py
 ```
 
-Commit the configuration and validated snapshots to publish. Prior successful editions are retained in Git. Weekly checks run Fridays at 15:23 UTC and can also be dispatched manually. A failed or partial refresh does not deploy or commit a changed edition. The collector checks pagination totals, duplicate source IDs, empty collections and source replacement during a fetch. The site builds offline from the last saved edition.
+Commit the configuration and validated snapshots to publish. Prior successful editions are retained in Git. Weekly checks run Fridays at 15:23 UTC and can also be dispatched manually. Changes to the collector or collection definitions on main trigger a fresh check. A failed or partial refresh does not deploy or commit a changed edition. The collector checks pagination totals, duplicate source IDs, empty collections and source replacement during a fetch. The site builds offline from the last saved edition.
+
+### Recover an empty DataStore
+
+The federal DataStore can temporarily return zero even for an unfiltered request. In that case the collector falls back to the current federal CSV (about 2.5 GB in December 2026). It checks the exact size and publisher MD5 from the resource metadata, required columns, collection coverage and the edition before and after processing. An empty or incomplete replacement is rejected. The file contains fields the site excludes. Keep it outside the repository and remove it after verification.
+
+For an independent check, download the current official `grants.csv` linked from the dataset and run `python3 scripts/refresh.py --bulk-file /path/to/grants.csv`. The same checks apply. Run the tests and build above, review the differences, then commit the validated files under `web/data/`.
+
+CSV recovery compares `owner_org` exactly. For Sport Support it accepts the exact English program name and hyphenated streams starting with that name. This explicit rule can differ from a federal full-text search. A new query or additional filter needs a reviewed CSV rule before fallback can serve it. A changing page total or truncated API page still fails validation.
 
 Search and filtering take place in the browser. Shared search links put selections in their URL fragment. No search history is stored by the tool. The pages link directly to the source and do not require a CoolCode account.

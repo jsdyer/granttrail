@@ -5,7 +5,7 @@
     "filters": {
       "owner_org": "pch"
     },
-    "scope": "Canadian Heritage disclosures matched by the federal DataStore program-name search for “Sport Support Program”, including named streams. Other federal sport funding can appear elsewhere.",
+    "scope": "Canadian Heritage Sport Support Program disclosures, including named streams. The API searches the English program field. The CSV fallback selects the exact name and its hyphenated streams. Other federal sport funding can appear elsewhere.",
     "query": {
       "prog_name_en": "Sport Support Program"
     }
