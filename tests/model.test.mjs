@@ -16,3 +16,46 @@ test('amendments sort by their declared date and retain their own value',()=>{
   assert.equal(amendmentLabel({}),'Version unspecified');
   assert.equal(officialUrl(record),'https://search.open.canada.ca/grants/record/test%2CAB%2F23%2Ccurrent');
 });
+
+import {indexDisclosures,matchingHistories,describeHistory} from '../web/model.mjs';
+
+const original={owner:'newdept',ref:'01',number:'003',version:'0',value:'401500.00',recipient:'Example'};
+const amendment={...original,version:'3',value:'4603000'};
+test('link amendments only by publisher and reference, warn even when reuse falls outside filters',()=>{
+  const rows=[amendment,original,...['02','03','04'].map(ref=>({...original,ref})),
+    {...original,owner:'other'}, {...original,ref:'05',number:'3'}];
+  const index=indexDisclosures(rows);
+  const filtered=matchingHistories([amendment],index);
+  assert.equal(filtered.amendments,1);
+  assert.equal(filtered.originals,0);
+  assert.deepEqual(filtered.reused,[{owner:'newdept',number:'003',count:4}]);
+  assert.deepEqual(filtered.references,[[original,amendment]]);
+  const {notices,change}=describeHistory(filtered.references[0],index);
+  assert.equal(change,4201500);
+  assert.ok(notices.some(n=>n.includes('intermediate')));
+  const whole=matchingHistories(rows,index);
+  assert.equal(whole.numbers,3);
+  assert.equal(whole.references.length,6);
+});
+
+test('blank numbers do not constitute reuse and ambiguous histories never calculate a change',()=>{
+  for (const versions of [[amendment],[original,original,amendment],[original,{...amendment,value:''}],
+    [original,amendment,{...amendment,version:'?'}]]) {
+    const rows=versions.map(r=>({...r,number:undefined}));
+    const index=indexDisclosures(rows);
+    const totals=matchingHistories(rows,index);
+    assert.equal(totals.missing,rows.length);
+    assert.equal(totals.numbers,0);
+    assert.deepEqual(totals.reused,[]);
+    assert.equal(describeHistory(totals.references[0],index).change,null);
+  }
+});
+test('numeric order, cents, decreases and zero changes',()=>{
+  for (const [value,change] of [['0',-12.12],['12.12',0],['12.13',0.01]]) {
+    const rows=[{...original,version:'10',value},{...original,version:'2'},{...original,value:'12.12'}];
+    const index=indexDisclosures(rows);
+    const [history]=matchingHistories(rows,index).references;
+    assert.deepEqual(history.map(r=>r.version),['0','2','10']);
+    assert.equal(describeHistory(history,index).change,change);
+  }
+});

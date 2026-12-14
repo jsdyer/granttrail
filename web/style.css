@@ -83,3 +83,31 @@ article p { margin:.4rem 0 }
   .desk { display:block }
   article { break-inside:avoid }
 }
+
+#audit { margin-bottom:1rem }
+#audit button[aria-pressed=true] { color:#fff; background:#302931; border-color:#302931 }
+#audit .actions { margin:.25rem 0 1rem }
+#tally { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,7rem),1fr)); gap:.6rem }
+#tally div { padding:.45rem 0; border-block:1px solid var(--rule) }
+#tally strong { display:block; font:700 1.65rem/1.2 Georgia,serif }
+#tally span { font-size:.87rem }
+.caution { background:#ffedcf; border-left:4px solid #bb5414; padding:.65rem .85rem; margin:.85rem 0; font-size:.94rem }
+.caution p { margin:.25rem 0 }
+.number-links { display:flex; gap:.3rem .85rem; flex-wrap:wrap; padding:.45rem 0; overflow-wrap:anywhere }
+#audit summary { cursor:pointer; font-weight:650 }
+.history .meta { margin-top:0 }
+.warning { color:#7f2619; font-weight:600; font-size:.92rem }
+.versions { list-style:none; padding:0; margin:.8rem 0 .5rem }
+.versions li { display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; gap:.4rem 1rem; margin-top:.2rem; padding:.65rem .8rem; background:#fff; border-left:4px solid #ad251b }
+.versions li:first-child { border-color:#302931 }
+.versions small { display:block; font-size:.88rem }
+.delta,.versions li>strong { font-variant-numeric:tabular-nums }
+.delta { text-align:right; color:#6d2013; font-weight:650 }
+@media(max-width:42rem) {
+ #tally { grid-template-columns:repeat(3,minmax(0,1fr)) }
+ #tally div { overflow-wrap:anywhere }
+ #tally span { font-size:.8rem }
+ #tally div:last-child { grid-column:span 2 }
+ #audit .actions button { flex:1; font-size:.9rem }
+ .delta { text-align:left }
+}

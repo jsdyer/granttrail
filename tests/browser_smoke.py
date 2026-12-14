@@ -61,6 +61,20 @@ def main():
                 page.get_by_role("button",name="Clear search").click()
                 for width in (390, 1280):
                     page.set_viewport_size({"width":width,"height":844})
+                    page.get_by_role("link",name="Judo Canada",exact=True).click()
+                    page.locator("#tally strong").first.wait_for()
+                    assert int(page.locator("#tally strong").first.inner_text()) >= 30
+                    page.locator('.number-links a').filter(has_text='1375180').first.click()
+                    assert page.input_value('#query') == '1375180'
+                    assert page.locator('.history').count() >= 4
+                    related=page.locator('.history').filter(has_text='016-2024-2025-Q4-1375180')
+                    assert related.count()==1 and 'Amendment 3' in related.inner_text()
+                    assert "No recipient total" in page.inner_text("#reuse")
+                    assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+                    page.click('#individual')
+                    assert 'view=rows' in page.url and page.locator('.history').count()==0
+                    page.click('#histories')
+                    assert 'view=rows' not in page.url
                     for link in page.locator(".examples a").all():
                         link.click()
                         page.locator("article").first.wait_for()

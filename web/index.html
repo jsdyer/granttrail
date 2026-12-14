@@ -26,12 +26,24 @@
 <div class="output">
 <noscript>Enable JavaScript to search or open the published collections below.</noscript>
 <p id="status" tabindex="-1" role="status" aria-live="polite">Enter a place or recipient, or select a funding collection.</p>
+<section id="audit" aria-label="Disclosure history" hidden>
+<div class="actions" role="group" aria-label="View results">
+<button id="histories" type="button" aria-pressed="true">Reference histories</button>
+<button id="individual" type="button" aria-pressed="false">Individual rows</button>
+</div>
+<div id="tally"></div>
+<div class="caution" id="reuse"></div>
+<details id="how"><summary>How are the records grouped?</summary>
+<p>Each history uses the department and full disclosure reference. Version 0 is the original. Change compares the highest reported amendment with that original. Both are full agreement values in CAD. Missing versions can leave the history incomplete.</p>
+<p>We count distinct nonblank agreement numbers per department and check for reuse across all original disclosures in this edition. Separate references may describe related funding. Recipient names alone cannot establish identity.</p>
+</details>
+</section>
 <p id="all-federal" hidden><a id="federal-link">Search all departments on the federal register</a> <small>Opens the official site with your search text.</small></p>
 <div id="results"></div><button id="more" type="button" hidden>Show more records</button>
 <!-- collections-summary -->
 </div></div>
 <!-- common-use-links -->
-<section class="explain"><h2>What the records tell you</h2><p>A location is the recipient’s reported address. The work can take place elsewhere. An agreement value is the amount authorized in Canadian dollars. A later amendment reports the full revised value. Adding successive versions would count some funding twice.</p>
+<section class="explain"><h2>What the records tell you</h2><p>A location is the recipient’s reported address. The work can take place elsewhere. An agreement value is the amount authorized in Canadian dollars. Try <a href="#q=1375180">agreement 1375180</a> to see why multiple originals need separate checks. A later amendment reports the full revised value. Adding successive versions would count some funding twice.</p>
 <p>Searches run on this device. Browse the <a href="https://search.open.canada.ca/grants/">full federal grants register</a> for agencies outside these collections. Compare <a href="https://coolcode.ca/contractpatterns/">federal procurement contracts</a> when the government purchased a service.</p></section></main>
 <footer><a href="{{SOURCE_URL}}">Source code</a> · <a href="https://open.canada.ca/en/open-government-licence-canada">Open Government Licence – Canada</a> · {{ISSUE_LINK}}</footer>
 </body></html>
