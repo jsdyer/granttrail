@@ -59,3 +59,17 @@ test('numeric order, cents, decreases and zero changes',()=>{
     assert.equal(describeHistory(history,index).change,change);
   }
 });
+
+import {awardRanking,charityLookup} from '../web/model.mjs';
+test('Only single-agency results can lead to that buyer and charity searches require Canadian location',()=>{
+  assert.equal(awardRanking([{owner:'pch'},{owner:'pch'}]).url,'https://coolcode.ca/contractpatterns/recipients/#buyer=pch&rank=value');
+  assert.equal(awardRanking([{owner:'pch'},{owner:'cannor'}]),null);
+  assert.equal(awardRanking([]),null);
+  const row={recipient:'Fonds #1 & arts + culture',province:'QC',country:'CA'};
+  const url=new URL(charityLookup(row));
+  assert.equal(url.search,'');
+  assert.deepEqual(Object.fromEntries(new URLSearchParams(url.hash.slice(1))),{query:row.recipient,region:'QC'});
+  for(const fields of [{country:'US'},{province:'ON | QC'},{recipient:'N/A'},{recipient:'x'.repeat(131)}]){
+    assert.equal(charityLookup({...row,...fields}),'');
+  }
+});

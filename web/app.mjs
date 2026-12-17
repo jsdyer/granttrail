@@ -1,4 +1,4 @@
-import { matches, searchable, recentFirst, officialUrl, amendmentLabel, indexDisclosures, matchingHistories, describeHistory } from './model.mjs?v=history1';
+import { matches, searchable, recentFirst, officialUrl, amendmentLabel, indexDisclosures, matchingHistories, describeHistory, awardRanking, charityLookup } from './model.mjs?v=links2';
 
 const $ = id => document.getElementById(id);
 const controls = {q:$('query'),collection:$('collection'),province:$('province')};
@@ -10,6 +10,15 @@ function element(tag,text,cls) {
   if (text) node.textContent = text;
   if (cls) node.className = cls;
   return node;
+}
+function addCharityLookup(article,row) {
+  const url=charityLookup(row);
+  if(!url)return;
+  const link=element('a','Search Charity Flows by this name in '+row.province);
+  link.href=url;
+  const p=element('p',null,'meta');
+  p.append(link,' · Verify the registration number before assuming a match.');
+  article.append(p);
 }
 function card(row) {
   const article = element('article');
@@ -27,6 +36,7 @@ function card(row) {
   const link = element('a','Federal record · ' + row.ref);
   link.href = officialUrl(row);
   article.append(link);
+  addCharityLookup(article,row);
   return article;
 }
 const departments = new Map([
@@ -65,6 +75,7 @@ function historyCard(versions,matched) {
   article.append(list);
   if (change!==null) article.append(element('p','Change from original to amendment '+versions.at(-1).version+' · '+
     (change>0?'+':'')+formatter.format(change)+' CAD','delta'));
+  addCharityLookup(article,row);
   return article;
 }
 
@@ -142,6 +153,14 @@ function render() {
   }
   const summary=matchingHistories(rows,index),matched=new Set(rows);
   showAudit(rows,summary);
+  const agency=awardRanking(rows),next=$('department');
+  next.replaceChildren();
+  next.hidden=!agency;
+  if(agency){
+    const link=element('a','Who supplies '+ownerName(agency.id)+'?');
+    link.href=agency.url;
+    next.append(link,' Contract Patterns ranks this department’s suppliers by award value, across all programs. Grants and contracts are separate.');
+  }
   const entries=individual ? rows : summary.references;
   $('results').replaceChildren(...entries.slice(0,shown).map(entry=>individual?card(entry):historyCard(entry,matched)));
   $('more').hidden=entries.length<=shown;

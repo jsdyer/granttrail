@@ -4,6 +4,7 @@
 
 <!-- coolcode:guide -->
 Search federal grant and contribution disclosures for a recipient, community, riding or agreement number. Try Judo Canada, then open 1375180. Four original disclosures use that agreement number. Only one reference has a matching amendment in the December 2026 edition. Compare the full values under that reference, or choose Individual rows to inspect the search matches. Each example starts a fresh search. Select a bar to search one collection or its title to browse locations. Press Enter in the search box to jump to matches. Narrow the results by collection or province. The four initial collections cover Canadian Heritage’s Sport Support Program and named streams, Accessibility Standards Canada, CanNor and PacifiCan. Open the federal record to check the reporting department’s wording. Recipient addresses locate the organization and can differ from where its work happens. An amendment gives a revised agreement value in Canadian dollars. Adding it to the original would double count funding.
+Choose Sport Support to compare Canadian Heritage’s contract suppliers in Contract Patterns. Try Yell Canada in BC to search Charity Flows by the recipient’s name and province. Confirm the organization independently before using charity figures.
 <!-- /coolcode:guide -->
 
 For business owners looking for support, [Program Shelf](https://coolcode.ca/programshelf/) lists programs and services recorded by ISED and directs visitors to the provider for current intake.
@@ -21,6 +22,10 @@ Counts refer to disclosed rows, including amendments. The departments identify o
 Counts use the matching rows before pagination. Each history uses the exact department and disclosure reference. Versions outside the search are marked as context. We order versions numerically and calculate the change in cents from a single original to the highest published version, leaving it blank when amounts or version order are ambiguous. Reuse warnings count original disclosures across the entire saved edition for that department and nonblank number. Missing numbers never group together. Separate references, agreement numbers and recipient names cannot establish distinct funding, so recipient totals are withheld. To look up an earlier value, use the federal data link under the grouping explanation and match owner_org, ref_number and amendment_number. Choose Individual rows to review only the matching disclosures. The link fragment retains this view.
 
 The manifest distinguishes the federal resource’s last modification date from the time CoolCode finished checking it. Search ordering uses the reported amendment date, or the start date when the former is missing. A location page is published for a recognized Canadian province or territory when that collection has five or more records with a recipient address there. All records remain searchable, including records with incomplete geography.
+
+## Comparing other public records
+
+[Search Yell Canada](https://coolcode.ca/granttrail/#q=Yell+Canada). The Charity Flows link passes the public recipient name and Canadian province in a URL fragment. It opens a search, leaving you to check the account. An organization can have a different registered name, operate in several provinces or be absent from the charity register. The disclosure file shown here has no CRA charity account identifier. For a search covering one reporting organization, the supplier link passes its exact federal department identifier to Contract Patterns. Neither link shares the visitor’s own search terms.
 
 ## Expand or customize
 

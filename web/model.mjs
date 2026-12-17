@@ -117,3 +117,17 @@ export function describeHistory(rows,index) {
   }
   return {notices,change};
 }
+
+// Shared agency identifiers come from owner_org. Recipient names cannot
+// establish shared identities between a grant disclosure and a CRA account.
+export function awardRanking(rows) {
+  const id=rows[0]?.owner;
+  if(!id || !/^[a-z0-9-]+$/.test(id) || !rows.every(r=>r.owner===id)) return null;
+  return {id,url:'https://coolcode.ca/contractpatterns/recipients/#'+new URLSearchParams({buyer:id,rank:'value'})};
+}
+export function charityLookup(row) {
+  const name = row.recipient?.trim();
+  if(row.country!=='CA' || !name || name.length>130 || !Object.hasOwn(locationNames,row.province) ||
+    !/\p{L}/u.test(name) || /^(?:n\/a|unknown|not disclosed|not available|withheld|individual)$/i.test(name))return '';
+  return 'https://coolcode.ca/charityflows/#'+new URLSearchParams({query:name,region:row.province});
+}

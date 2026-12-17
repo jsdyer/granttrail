@@ -64,6 +64,7 @@ def main():
                     page.get_by_role("link",name="Judo Canada",exact=True).click()
                     page.locator("#tally strong").first.wait_for()
                     assert int(page.locator("#tally strong").first.inner_text()) >= 30
+                    assert page.locator('#department a').get_attribute('href').endswith('/recipients/#buyer=pch&rank=value')
                     page.locator('.number-links a').filter(has_text='1375180').first.click()
                     assert page.input_value('#query') == '1375180'
                     assert page.locator('.history').count() >= 4
